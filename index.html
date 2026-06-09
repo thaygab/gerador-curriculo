@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- Informa ao navegador que estamos usando HTML5 -->
+
+<html lang="pt-BR">
+<!-- Define o idioma da página como português do Brasil -->
+
+<head>
+
+    <!-- Permite usar caracteres especiais como ç e acentos -->
+    <meta charset="UTF-8">
+
+    <!-- Faz o site funcionar corretamente em celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador -->
+    <title>Gerador de Currículo</title>
+
+    <!-- Conecta o arquivo CSS ao HTML -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!--
+        Container principal.
+        Ele vai agrupar:
+        - Formulário (esquerda)
+        - Currículo gerado (direita)
+    -->
+    <div class="container">
+
+        <!-- =========================
+             FORMULÁRIO
+        ========================== -->
+        <div class="formulario">
+
+            <!-- Título principal -->
+            <h1>Gerador de Currículo</h1>
+
+            <!-- Campo Nome -->
+            <label>Nome</label>
+            <input type="text" id="nome">
+
+            <!-- Campo E-mail -->
+            <label>E-mail</label>
+            <input type="email" id="email">
+
+            <!-- Campo Telefone -->
+            <label>Telefone</label>
+            <input type="text" id="telefone">
+
+            <!--Local onde o candidato mora.-->
+            <label>Endereço</label>
+            <input type="text" id="endereco" placeholder="Exemplo: Florianópolis - SC">
+
+            <!-- Campo Objetivo -->
+            <label>Objetivo</label>
+            <textarea id="objetivo"></textarea>
+
+            <!-- Campo Formação -->
+            <label>Formação</label>
+            <textarea id="formacao"></textarea>
+
+            <!-- Campo Experiência -->
+            <label>Experiência</label>
+            <textarea id="experiencia"></textarea>
+
+           <!-- Habilidades-->
+            <label>Habilidades</label>
+
+            <input
+            type="text"
+            id="habilidades"
+            placeholder="HTML, CSS, JavaScript"
+            >
+
+            <!-- Foto de Perfil -->
+            <label>Foto de Perfil</label>
+            <input type="file" id="foto" accept="image/*">
+
+            <!--Botão que irá executar o JavaScript para atualizar o currículo-->
+            <button id="gerarBtn">
+                Gerar Currículo
+            </button>
+            
+            <button id="pdfBtn">
+                   Baixar PDF
+            </button>
+
+        </div>
+
+        <!-- =========================
+             PRÉVIA DO CURRÍCULO
+        ========================== -->
+        <div class="curriculo">
+            
+           <!-- Foto do usuário -->
+           <img
+            id="previewFoto"
+            src="https://via.placeholder.com/150"
+            alt="Foto de Perfil">
+
+            <!-- Nome -->
+            <h2 id="previewNome">
+                Seu Nome
+            </h2>
+
+            <!-- E-mail -->
+            <p id="previewEmail">
+                seuemail@email.com
+            </p>
+
+            <!-- Telefone -->
+            <p id="previewTelefone">
+                (00) 00000-0000
+             </p>
+
+            <!-- Endereço -->
+             <h3>Endereço</h3>
+             
+            <p id="previewEndereco">
+               Seu endereço aparecerá aqui.
+            </p>
+
+            <!-- Linha divisória -->
+            <hr>
+
+            <!-- Objetivo -->
+            <h3>Objetivo</h3>
+
+            <!--
+                O JavaScript irá substituir
+                este texto pelo conteúdo digitado
+            -->
+            <p id="previewObjetivo">
+                Seu objetivo aparecerá aqui.
+            </p>
+
+            <!-- Formação -->
+            <h3>Formação</h3>
+
+            <p id="previewFormacao">
+                Sua formação aparecerá aqui.
+            </p>
+
+            <!-- Experiência -->
+            <h3>Experiência</h3>
+
+            <p id="previewExperiencia">
+                Sua experiência aparecerá aqui.
+            </p>
+
+            <!-- Habilidades -->
+            <h3>Habilidades</h3>
+            <p id="previewHabilidades">
+                Suas habilidades aparecerão aqui.
+            </p>
+
+        </div>
+
+    </div>
+
+       <!-- =========================
+              ESCOLHA DE MODELO
+           ========================= -->
+
+<!--
+    Área que contém os botões
+    para trocar o visual do currículo.
+-->
+<div class="modelos">
+
+    <!-- Modelo tradicional -->
+    <button id="classico">
+        Modelo Clássico
+    </button>
+
+    <!-- Modelo moderno -->
+    <button id="moderno">
+        Modelo Moderno
+    </button>
+
+    <!-- Modelo escuro -->
+    <button id="dark">
+        Modelo Dark
+    </button>
+
+</div>
+
+   <!-- Conecta o arquivo JavaScript -->
+  
+    <script src="script.js"></script>
+
+</body>
+</html>

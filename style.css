@@ -1,0 +1,406 @@
+/* =========================
+   RESET GERAL
+========================= */
+
+/*
+    Remove margens e espaçamentos
+    padrões do navegador
+*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+/*
+    Configurações gerais da página
+*/
+body{
+    font-family: Arial, sans-serif;
+
+    background: #f4f4f4;
+
+    padding: 30px;
+}
+
+
+/* =========================
+   CONTAINER PRINCIPAL
+========================= */
+
+/*
+    Divide a tela em duas colunas:
+    formulário e currículo
+*/
+.container{
+    display: flex;
+
+    gap: 30px;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================
+   FORMULÁRIO E CURRÍCULO
+========================= */
+
+/*
+    Estilo compartilhado entre
+    os dois painéis
+*/
+.formulario,
+.curriculo{
+    flex: 1;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+
+/* =========================
+   TÍTULOS
+========================= */
+
+h1{
+    margin-bottom: 20px;
+
+    text-align: center;
+}
+
+h2{
+    margin-bottom: 10px;
+}
+
+h3{
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   LABELS
+========================= */
+
+/*
+    Nome dos campos
+*/
+label{
+    display: block;
+
+    margin-top: 15px;
+    margin-bottom: 5px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   INPUTS E TEXTAREAS
+========================= */
+
+/*
+    Campos de digitação
+*/
+input,
+textarea{
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+}
+
+
+/*
+    Permite aumentar apenas
+    na vertical
+*/
+textarea{
+    resize: vertical;
+
+    min-height: 80px;
+}
+
+
+/* =========================
+   BOTÃO
+========================= */
+
+button{
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+/*
+    Efeito ao passar o mouse
+*/
+button:hover{
+    background: #1d4ed8;
+}
+
+
+/* =========================
+   CURRÍCULO
+========================= */
+
+/*
+    Linha divisória
+*/
+hr{
+    margin: 15px 0;
+}
+
+
+/*
+    Espaçamento dos textos
+*/
+.curriculo p{
+    line-height: 1.6;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+/*
+    Quando a tela ficar pequena,
+    os painéis ficam um embaixo do outro
+*/
+@media (max-width: 768px){
+
+    .container{
+        flex-direction: column;
+    }
+
+}
+
+/* =========================
+   FOTO DE PERFIL
+========================= */
+
+#previewFoto{
+    width: 150px;
+
+    height: 150px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    display: block;
+
+    margin: 0 auto 20px auto;
+
+    border: 3px solid white;
+
+}
+
+/* =========================
+   Estilo do botão PDF
+========================= */
+
+#pdfBtn{
+    margin-top: 10px;
+
+    background: #16a34a;
+}
+
+#pdfBtn:hover{
+    background: #15803d;
+}
+
+/* =========================
+   MODO IMPRESSÃO / PDF
+========================= */
+
+/*
+    Quando o usuário imprimir
+    a página ou salvar em PDF,
+    estas regras serão aplicadas.
+*/
+@media print {
+
+    /*
+        Remove o fundo cinza da página
+        e o espaçamento externo.
+    */
+    body{
+        background: white;
+        padding: 0;
+    }
+
+    /*
+        Esconde o formulário.
+        No PDF queremos apenas
+        o currículo pronto.
+    */
+
+    .formulario{
+        display: none;
+    }
+
+    /*
+    Os botões de troca de modelo
+    não devem aparecer no PDF.
+    */
+
+    .modelos{
+        display: none !important;
+    }
+
+    /*
+        Remove o layout em colunas.
+        O currículo passa a ocupar
+        toda a largura da página.
+    */
+    .container{
+        display: block;
+    }
+
+    /*
+        Ajusta o currículo para
+        ficar limpo no PDF.
+    */
+    .curriculo{
+        width: 100%;
+
+        box-shadow: none;
+
+        border-radius: 0;
+
+        padding: 20px;
+    }
+
+    /*
+        Esconde o botão de PDF.
+        Não faz sentido aparecer
+        dentro do próprio PDF.
+    */
+    #pdfBtn{
+        display: none;
+    }
+
+}
+
+/* =========================
+   ÁREA DOS MODELOS
+========================= */
+
+/*
+    Organiza os botões lado a lado.
+*/
+.modelos{
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+/*
+    Faz todos os botões
+    ocuparem o mesmo espaço.
+*/
+.modelos button{
+    flex: 1;
+}
+
+/* =========================
+   MODELO CLÁSSICO
+========================= */
+
+/*
+    Visual tradicional.
+*/
+.classico{
+    background: white;
+
+    color: black;
+
+}
+
+/* =========================
+   MODELO MODERNO
+========================= */
+
+/*
+    Adiciona uma borda azul
+    na lateral do currículo.
+*/
+.moderno{
+    background: #f8fafc;
+
+    color: black;
+
+    border-left: 8px solid #2563eb;
+}
+
+/* =========================
+   MODELO DARK
+========================= */
+
+/*
+    Fundo escuro.
+*/
+.dark{
+    background: #0f172a;
+
+    color: white;
+
+border: 3px solid white;
+
+}
+
+
+/*
+    Mantém os títulos visíveis.
+*/
+.dark h2,
+.dark h3{
+    color: white;
+}
+
+
+/*
+    Mantém os textos visíveis.
+*/
+.dark p{
+    color: white;
+}
